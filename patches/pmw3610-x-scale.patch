@@ -1,0 +1,37 @@
+diff --git a/Kconfig b/Kconfig
+index e130d53..2a2a520 100644
+--- a/Kconfig
++++ b/Kconfig
+@@ -147,6 +147,11 @@ config PMW3610_INVERT_X
+ config PMW3610_INVERT_Y
+   bool "Invert the Y axis of PMW3610 sensor"
+ 
++config PMW3610_X_SCALE_PERCENT
++  int "Horizontal gain in percent applied to pointer movement (100 = off)"
++  default 100
++  range 50 400
++
+ config PMW3610_INVERT_SCROLL_X
+   bool "Invert the X axis of the scroll"
+   default PMW3610_INVERT_X
+diff --git a/src/pmw3610.c b/src/pmw3610.c
+index e5b86eb..8f4472c 100644
+--- a/src/pmw3610.c
++++ b/src/pmw3610.c
+@@ -684,6 +684,16 @@ static int pmw3610_report_data(const struct device *dev) {
+         y = -y;
+     }
+ 
++#if CONFIG_PMW3610_X_SCALE_PERCENT != 100
++    if (input_mode == MOVE || input_mode == SNIPE) {
++        /* scale X only; keep the remainder so small movements are not lost */
++        static int32_t x_scale_acc;
++        x_scale_acc += (int32_t)x * CONFIG_PMW3610_X_SCALE_PERCENT;
++        x = (int16_t)(x_scale_acc / 100);
++        x_scale_acc -= (int32_t)x * 100;
++    }
++#endif
++
+ #ifdef CONFIG_PMW3610_SMART_ALGORITHM
+     int16_t shutter =
+         ((int16_t)(buf[PMW3610_SHUTTER_H_POS] & 0x01) << 8) + buf[PMW3610_SHUTTER_L_POS];

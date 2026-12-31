@@ -117,6 +117,12 @@ jobs:
         working-directory: ${{ env.base_dir }}
         run: west update --fetch-opt=--filter=tree:0
 
+      - name: Patch PMW3610 driver (horizontal gain)
+        working-directory: ${{ env.base_dir }}
+        run: |
+          git -C zmk-pmw3610-driver checkout -- .
+          git -C zmk-pmw3610-driver apply "${GITHUB_WORKSPACE}/patches/pmw3610-x-scale.patch"
+
       - name: West Zephyr export
         working-directory: ${{ env.base_dir }}
         run: west zephyr-export
