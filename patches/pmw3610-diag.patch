@@ -1,0 +1,31 @@
+diff --git a/Kconfig b/Kconfig
+index 2a2a520..80a9f6a 100644
+--- a/Kconfig
++++ b/Kconfig
+@@ -152,6 +152,9 @@ config PMW3610_X_SCALE_PERCENT
+   default 100
+   range 50 400
+ 
++config PMW3610_DIAG_LOG
++  bool "Log SQUAL / shutter / raw deltas for every motion report (debug)"
++
+ config PMW3610_INVERT_SCROLL_X
+   bool "Invert the X axis of the scroll"
+   default PMW3610_INVERT_X
+diff --git a/src/pmw3610.c b/src/pmw3610.c
+index 8f4472c..bd55539 100644
+--- a/src/pmw3610.c
++++ b/src/pmw3610.c
+@@ -662,6 +662,12 @@ static int pmw3610_report_data(const struct device *dev) {
+     int16_t raw_y =
+         TOINT16((buf[PMW3610_Y_L_POS] + ((buf[PMW3610_XY_H_POS] & 0x0F) << 8)), 12) / dividor;
+ 
++#ifdef CONFIG_PMW3610_DIAG_LOG
++    LOG_INF("DIAG sq=%u sh=%u m=0x%02x rx=%d ry=%d", buf[4],
++            (unsigned)(((buf[PMW3610_SHUTTER_H_POS] & 0x01) << 8) | buf[PMW3610_SHUTTER_L_POS]),
++            buf[0], raw_x, raw_y);
++#endif
++
+     if (IS_ENABLED(CONFIG_PMW3610_ORIENTATION_0)) {
+         x = -raw_x;
+         y = raw_y;

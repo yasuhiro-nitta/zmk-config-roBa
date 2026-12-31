@@ -122,6 +122,7 @@ jobs:
         run: |
           git -C zmk-pmw3610-driver checkout -- .
           git -C zmk-pmw3610-driver apply "${GITHUB_WORKSPACE}/patches/pmw3610-x-scale.patch"
+          git -C zmk-pmw3610-driver apply "${GITHUB_WORKSPACE}/patches/pmw3610-diag.patch"
 
       - name: West Zephyr export
         working-directory: ${{ env.base_dir }}
