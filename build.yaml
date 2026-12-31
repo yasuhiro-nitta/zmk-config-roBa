@@ -27,8 +27,3 @@ include:
    cmake-args: -DCONFIG_BT_CTLR_TX_PWR_PLUS_8=y -DCONFIG_BT_PERIPHERAL_PREF_MIN_INT=6 -DCONFIG_BT_PERIPHERAL_PREF_MAX_INT=9
  - board: seeeduino_xiao_ble
    shield: settings_reset
- - board: seeeduino_xiao_ble
-   shield: roBa_R
-   snippet: zmk-usb-logging
-   cmake-args: -DCONFIG_ZMK_LOG_LEVEL_DBG=y -DCONFIG_BT_CTLR_TX_PWR_PLUS_8=y -DCONFIG_BT_PERIPHERAL_PREF_MIN_INT=6 -DCONFIG_BT_PERIPHERAL_PREF_MAX_INT=9
-   artifact-name: roBa_R_logging
